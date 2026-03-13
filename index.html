@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Shooting Deaths — Mobile Mockup</title>
+
+    <!-- Google font similar to your screenshots -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --blue-header: #0b67a3;
+        --dot-blue: #3b4e5b;
+        --dot-coral: #ee6b54;
+        --text: #222;
+        --muted: #6e6e6e;
+        --bg: #f6f7f8;
+        --card-bg: #ffffff;
+        --phone-width: 360px; /* target design width */
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        background: var(--bg);
+        font-family: "Poppins", system-ui, Arial, sans-serif;
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+      }
+      /* center and constrain to a phone width for pixel-like preview */
+      .viewport {
+        width: 100%;
+        max-width: var(--phone-width);
+        margin: 0 auto;
+        box-sizing: border-box;
+        padding-bottom: 48px;
+      }
+
+      /* Header bar */
+      header.app-header {
+        background: var(--blue-header);
+        color: #fff;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        box-shadow: 0 6px 10px rgba(10, 20, 30, 0.08);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .logo .st {
+        width: 44px;
+        height: 28px;
+        background: #fff;
+        color: var(--blue-header);
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 3px;
+        font-size: 18px;
+      }
+      .title-banner {
+        font-size: 34px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        line-height: 1;
+        color: #eaf6ff;
+        margin-left: 6px;
+      }
+
+      main.content {
+        padding: 28px 18px 80px;
+        text-align: center;
+      }
+
+      h1.page-title {
+        font-size: 32px;
+        margin: 6px 0 6px;
+        font-weight: 800;
+      }
+      .subtitle {
+        color: var(--muted);
+        font-size: 15px;
+        margin-bottom: 22px;
+      }
+
+      /* legend */
+      .legend {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        align-items: center;
+        padding-right: 6px;
+        margin-top: 8px;
+      }
+      .legend .item {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .legend .sw {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+
+      /* cluster container */
+      .cluster {
+        width: 220px;
+        height: 220px;
+        margin: 14px auto 12px;
+        display: block;
+      }
+
+      .section-title {
+        font-size: 22px;
+        font-weight: 700;
+        margin-top: 6px;
+        margin-bottom: 8px;
+      }
+
+      .bold-count {
+        font-weight: 800;
+        font-size: 22px;
+        margin-top: 8px;
+      }
+
+      /* mini clusters (location / months) */
+      .grid-row {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin-top: 18px;
+      }
+      .mini {
+        width: 86px;
+        text-align: center;
+      }
+      .mini .mini-svg {
+        width: 86px;
+        height: 86px;
+        margin: 0 auto 6px;
+        display: block;
+      }
+      .mini .label {
+        font-weight: 700;
+        font-size: 15px;
+        color: var(--text);
+        margin-bottom: 6px;
+      }
+      .mini .badge {
+        width: 34px;
+        height: 34px;
+        border-radius: 34px;
+        background: #000;
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        margin: auto;
+      }
+
+      footer.hint {
+        margin-top: 36px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      /* make clusters scale down on smaller phones */
+      @media (max-width: 360px) {
+        .cluster {
+          width: 190px;
+          height: 190px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="viewport">
+      <header class="app-header">
+        <div class="logo">
+          <div class="st">ST</div>
+          <div class="title-banner">INFOGRAPHICS</div>
+        </div>
+        <div style="flex: 1"></div>
+      </header>
+
+      <main class="content">
+        <div class="legend" aria-hidden="true">
+          <div class="item">
+            <span class="sw" style="background: var(--dot-coral)"></span> Female
+          </div>
+          <div class="item">
+            <span class="sw" style="background: var(--dot-blue)"></span> Male
+          </div>
+        </div>
+
+        <h1 class="page-title">60 Lives Lost</h1>
+        <div class="subtitle">
+          A visual analysis of shooting incidents in 2025.
+        </div>
+
+        <!-- main cluster -->
+        <svg
+          id="mainCluster"
+          viewBox="0 0 220 220"
+          class="cluster"
+          role="img"
+          aria-label="60 lives lost cluster"
+        ></svg>
+        <div class="bold-count">60 Lives Lost</div>
+
+        <!-- Gender split section -->
+        <div style="margin-top: 28px"></div>
+        <div class="section-title">Gender Split</div>
+        <div class="subtitle">90% Male, 10% Female.</div>
+
+        <svg
+          id="maleCluster"
+          viewBox="0 0 220 220"
+          class="cluster"
+          aria-hidden="true"
+        ></svg>
+        <div style="margin-top: 10px"></div>
+        <div class="mini" style="margin: 0 auto 6px">
+          <div class="label">Male (54)</div>
+        </div>
+
+        <svg
+          id="femaleCluster"
+          viewBox="0 0 86 86"
+          class="mini-mini-svg"
+          style="width: 86px; height: 86px; margin: 12px auto 6px"
+        ></svg>
+        <div class="mini" style="margin: 0 auto 6px">
+          <div class="label">Female (6)</div>
+        </div>
+
+        <!-- Motivation section -->
+        <div style="margin-top: 28px"></div>
+        <div class="section-title">The Motivation</div>
+        <div class="subtitle">Organized crime drives the violence.</div>
+
+        <svg
+          id="motivationCluster"
+          viewBox="0 0 220 220"
+          class="cluster"
+          aria-hidden="true"
+        ></svg>
+        <div class="bold-count">Organised Crime (46)</div>
+
+        <div style="height: 18px"></div>
+        <div class="mini" style="margin: 10px auto">
+          <div class="label">Personal/Other (14)</div>
+        </div>
+
+        <!-- Location grid -->
+        <div style="margin-top: 28px"></div>
+        <div class="section-title">Location</div>
+        <div class="subtitle">Colombo remains the epicenter.</div>
+
+        <div class="grid-row" style="margin-top: 18px">
+          <!-- 1st row -->
+          <div class="mini">
+            <svg class="mini-svg" id="loc_colombo" viewBox="0 0 86 86"></svg>
+            <div class="label">Colombo</div>
+            <div class="badge">18</div>
+          </div>
+
+          <div class="mini">
+            <svg class="mini-svg" id="loc_galle" viewBox="0 0 86 86"></svg>
+            <div class="label">Galle</div>
+            <div class="badge">12</div>
+          </div>
+
+          <div class="mini">
+            <svg class="mini-svg" id="loc_hambantota" viewBox="0 0 86 86"></svg>
+            <div class="label">Hambantota</div>
+            <div class="badge">11</div>
+          </div>
+        </div>
+
+        <!-- More location rows -->
+        <div class="grid-row" style="margin-top: 18px">
+          <div class="mini">
+            <svg class="mini-svg" id="loc_gampaha" viewBox="0 0 86 86"></svg>
+            <div class="label">Gampaha</div>
+            <div class="badge">6</div>
+          </div>
+          <div class="mini">
+            <svg class="mini-svg" id="loc_matara" viewBox="0 0 86 86"></svg>
+            <div class="label">Matara</div>
+            <div class="badge">4</div>
+          </div>
+          <div class="mini">
+            <svg class="mini-svg" id="loc_kalutara" viewBox="0 0 86 86"></svg>
+            <div class="label">Kalutara</div>
+            <div class="badge">3</div>
+          </div>
+        </div>
+
+        <div class="grid-row" style="margin-top: 18px">
+          <div class="mini">
+            <svg class="mini-svg" id="loc_puttalam" viewBox="0 0 86 86"></svg>
+            <div class="label">Puttalam</div>
+            <div class="badge">2</div>
+          </div>
+          <div class="mini">
+            <svg class="mini-svg" id="loc_mannar" viewBox="0 0 86 86"></svg>
+            <div class="label">Mannar</div>
+            <div class="badge">2</div>
+          </div>
+          <div class="mini">
+            <svg class="mini-svg" id="loc_kurunegala" viewBox="0 0 86 86"></svg>
+            <div class="label">Kurunegala</div>
+            <div class="badge">1</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 16px"></div>
+        <div class="mini" style="margin: 0 auto 6px">
+          <svg class="mini-svg" id="loc_ratnapura" viewBox="0 0 86 86"></svg>
+          <div class="label">Ratnapura</div>
+          <div class="badge">1</div>
+        </div>
+
+        <!-- Year of Loss timeline mini-clusters -->
+        <div style="margin-top: 32px"></div>
+        <div class="section-title">A Year of Loss</div>
+        <div class="subtitle">
+          Analyzing the timeline reveals stark spikes in violence during January
+          and February.
+        </div>
+
+        <div class="grid-row" style="margin-top: 18px">
+          <!-- months: Jan..Mar -->
+          <div class="mini">
+            <svg class="mini-svg" id="m_jan" viewBox="0 0 86 86"></svg>
+            <div class="label">Jan</div>
+            <div class="badge">9</div>
+          </div>
+          <div class="mini">
+            <svg class="mini-svg" id="m_feb" viewBox="0 0 86 86"></svg>
+            <div class="label">Feb</div>
+            <div class="badge">9</div>
+          </div>
+          <div class="mini">
+            <svg class="mini-svg" id="m_mar" viewBox="0 0 86 86"></svg>
+            <div class="label">Mar</div>
+            <div class="badge">4</div>
+          </div>
+        </div>
+
+        <div class="grid-row" style="margin-top: 14px">
+          <div class="mini">
+            <svg class="mini-svg" id="m_apr" viewBox="0 0 86 86"></svg>
+            <div class="label">Apr</div>
+            <div class="badge">4</div>
+          </div>
+          <div class="mini">
+            <svg class="mini-svg" id="m_may" viewBox="0 0 86 86"></svg>
+            <div class="label">May</div>
+            <div class="badge">4</div>
+          </div>
+          <div class="mini">
+            <svg class="mini-svg" id="m_jun" viewBox="0 0 86 86"></svg>
+            <div class="label">Jun</div>
+            <div class="badge">3</div>
+          </div>
+        </div>
+
+        <div class="grid-row" style="margin-top: 14px">
+          <div class="mini">
+            <svg class="mini-svg" id="m_jul" viewBox="0 0 86 86"></svg>
+            <div class="label">Jul</div>
+            <div class="badge">5</div>
+          </div>
+          <div class="mini">
+            <svg class="mini-svg" id="m_aug" viewBox="0 0 86 86"></svg>
+            <div class="label">Aug</div>
+            <div class="badge">9</div>
+          </div>
+          <div class="mini">
+            <svg class="mini-svg" id="m_sep" viewBox="0 0 86 86"></svg>
+            <div class="label">Sep</div>
+            <div class="badge">2</div>
+          </div>
+        </div>
+
+        <div class="grid-row" style="margin-top: 14px">
+          <div class="mini">
+            <svg class="mini-svg" id="m_oct" viewBox="0 0 86 86"></svg>
+            <div class="label">Oct</div>
+            <div class="badge">3</div>
+          </div>
+          <div class="mini">
+            <svg class="mini-svg" id="m_nov" viewBox="0 0 86 86"></svg>
+            <div class="label">Nov</div>
+            <div class="badge">5</div>
+          </div>
+          <div class="mini">
+            <svg class="mini-svg" id="m_dec" viewBox="0 0 86 86"></svg>
+            <div class="label">Dec</div>
+            <div class="badge">3</div>
+          </div>
+        </div>
+
+        <footer class="hint">
+          Tip: change the female dot indexes in the JS to update which dots show
+          as coral.
+        </footer>
+      </main>
+    </div>
+
+    <script>
+      /*
+  Cluster generator:
+  - Draws hex-grid points and filters to a circular mask for a neat cluster.
+  - Accepts count and an array of female indexes to color coral.
+  - Indexing is row-major from top-left of generated grid.
+*/
+
+      function drawCluster(
+        targetId,
+        totalDots,
+        femaleIndexes = [],
+        opts = { size: 220, radius: 7, gap: 3 }
+      ) {
+        const svg = document.getElementById(targetId);
+        if (!svg) return;
+        svg.innerHTML = "";
+        const W = opts.size;
+        svg.setAttribute("viewBox", `0 0 ${W} ${W}`);
+        const cx = W / 2,
+          cy = W / 2;
+
+        const r = opts.radius;
+        const gap = opts.gap;
+        // hex grid spacing
+        const stepX = r * 2 + gap;
+        const stepY = Math.sqrt(3) * r + gap * 0.86;
+
+        // create a grid and keep those inside a circle
+        const points = [];
+        const cols = Math.ceil(W / stepX) + 2;
+        const rows = Math.ceil(W / stepY) + 2;
+        for (let row = 0; row < rows; row++) {
+          for (let col = 0; col < cols; col++) {
+            let x = col * stepX;
+            let y = row * stepY;
+            if (row % 2 === 1) x += stepX / 2;
+            // center offset
+            x += (W - cols * stepX) / 2 + r + 2;
+            y += (W - rows * stepY) / 2 + r + 2;
+            // check circle inclusion
+            const dx = x - cx,
+              dy = y - cy;
+            if (Math.sqrt(dx * dx + dy * dy) <= W / 2 - r - 6) {
+              points.push({ x, y });
+            }
+          }
+        }
+
+        // If there are more points than needed, pick the densest (center-first)
+        points.sort((a, b) => {
+          const da = Math.hypot(a.x - cx, a.y - cy);
+          const db = Math.hypot(b.x - cx, b.y - cy);
+          return da - db;
+        });
+
+        const used = points.slice(0, totalDots);
+
+        used.forEach((p, i) => {
+          const circle = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "circle"
+          );
+          circle.setAttribute("cx", p.x.toFixed(2));
+          circle.setAttribute("cy", p.y.toFixed(2));
+          circle.setAttribute("r", r);
+          const isFemale = femaleIndexes.indexOf(i) !== -1;
+          circle.setAttribute(
+            "fill",
+            isFemale
+              ? getComputedStyle(document.documentElement).getPropertyValue(
+                  "--dot-coral"
+                )
+              : getComputedStyle(document.documentElement).getPropertyValue(
+                  "--dot-blue"
+                )
+          );
+          circle.setAttribute("stroke", "none");
+          svg.appendChild(circle);
+        });
+      }
+
+      // helper to draw small mini clusters with explicit positions (for very small clusters)
+      function drawMiniByPattern(
+        targetId,
+        patternIndices,
+        opts = { size: 86, r: 7, gap: 10 }
+      ) {
+        // patternIndices is an array of 0/1/2: 0=empty,1=male,2=female in a 3x3-ish pattern
+        const svg = document.getElementById(targetId);
+        if (!svg) return;
+        const W = opts.size;
+        svg.setAttribute("viewBox", `0 0 ${W} ${W}`);
+        svg.innerHTML = "";
+        const r = opts.r;
+        const gap = opts.gap;
+        // fixed positions: center plus surrounding positions
+        const coords = [
+          [W * 0.3, W * 0.25],
+          [W * 0.5, W * 0.18],
+          [W * 0.7, W * 0.25],
+          [W * 0.25, W * 0.5],
+          [W * 0.5, W * 0.45],
+          [W * 0.75, W * 0.5],
+          [W * 0.3, W * 0.75],
+          [W * 0.5, W * 0.82],
+          [W * 0.7, W * 0.75],
+        ];
+        for (let i = 0; i < coords.length; i++) {
+          const v = patternIndices[i];
+          if (!v) continue;
+          const circle = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "circle"
+          );
+          circle.setAttribute("cx", coords[i][0]);
+          circle.setAttribute("cy", coords[i][1]);
+          circle.setAttribute("r", r);
+          circle.setAttribute(
+            "fill",
+            v === 2
+              ? getComputedStyle(document.documentElement).getPropertyValue(
+                  "--dot-coral"
+                )
+              : getComputedStyle(document.documentElement).getPropertyValue(
+                  "--dot-blue"
+                )
+          );
+          svg.appendChild(circle);
+        }
+      }
+
+      /* -----------------------------
+   Data -> which dots are female
+   (index order matches center-first sorting)
+   You can adjust femaleIndices arrays to control which dots are coral.
+   Example: mainFemales = [2,13,28, ...]
+   ----------------------------- */
+      const mainFemales = [2, 9, 17, 36, 48, 55]; // example 6 female indices for main 60
+      const maleOnly54 = []; // not needed
+      // For motivation section: last row coral ~ organised crime (46 includes some female)
+      const motivationFemales = [44, 45, 46, 47, 48]; // 5 near bottom (example)
+
+      /* Draw clusters based on counts */
+      drawCluster("mainCluster", 60, mainFemales, {
+        size: 220,
+        radius: 8,
+        gap: 4,
+      });
+      drawCluster("maleCluster", 54, [], { size: 220, radius: 8, gap: 4 });
+      drawCluster("motivationCluster", 46, motivationFemales, {
+        size: 220,
+        radius: 8,
+        gap: 4,
+      });
+
+      /* small Female cluster (6) */
+      drawMiniByPattern("femaleCluster", [0, 2, 0, 2, 2, 2, 0, 0, 0], {
+        size: 86,
+        r: 7,
+      });
+
+      /* Location small clusters - you can control which dots appear coral by switching 1->male, 2->female */
+      drawMiniByPattern("loc_colombo", [1, 1, 1, 1, 1, 1, 1, 1, 1], {
+        size: 86,
+        r: 7,
+      }); // 18 shown with compact 3x3 pattern visually
+      drawMiniByPattern("loc_galle", [1, 1, 1, 1, 1, 1, 1, 1, 0], {
+        size: 86,
+        r: 7,
+      });
+      drawMiniByPattern("loc_hambantota", [1, 1, 1, 1, 2, 1, 1, 1, 1], {
+        size: 86,
+        r: 7,
+      });
+      drawMiniByPattern("loc_gampaha", [1, 1, 1, 1, 1, 0, 0, 0, 0], {
+        size: 86,
+        r: 7,
+      });
+      drawMiniByPattern("loc_matara", [1, 1, 1, 1, 0, 0, 0, 0, 0], {
+        size: 86,
+        r: 7,
+      });
+      drawMiniByPattern("loc_kalutara", [1, 1, 1, 0, 0, 0, 0, 0, 0], {
+        size: 86,
+        r: 7,
+      });
+      drawMiniByPattern("loc_puttalam", [2, 1, 0, 0, 0, 0, 0, 0, 0], {
+        size: 86,
+        r: 7,
+      });
+      drawMiniByPattern("loc_mannar", [1, 1, 0, 0, 0, 0, 0, 0, 0], {
+        size: 86,
+        r: 7,
+      });
+      drawMiniByPattern("loc_kurunegala", [2, 0, 0, 0, 0, 0, 0, 0, 0], {
+        size: 86,
+        r: 7,
+      });
+      drawMiniByPattern("loc_ratnapura", [1, 0, 0, 0, 0, 0, 0, 0, 0], {
+        size: 86,
+        r: 7,
+      });
+
+      /* Months clusters (example patterns that match your screenshots approximately) */
+      drawMiniByPattern("m_jan", [1, 1, 1, 1, 1, 1, 1, 1, 0], {
+        size: 86,
+        r: 7,
+      });
+      drawMiniByPattern("m_feb", [1, 1, 1, 1, 2, 1, 1, 1, 0], {
+        size: 86,
+        r: 7,
+      });
+      drawMiniByPattern("m_mar", [1, 1, 1, 1, 0, 0, 0, 0, 0], {
+        size: 86,
+        r: 7,
+      });
+      drawMiniByPattern("m_apr", [1, 1, 1, 1, 0, 0, 0, 0, 0], {
+        size: 86,
+        r: 7,
+      });
+      drawMiniByPattern("m_may", [1, 1, 1, 1, 0, 0, 0, 0, 0], {
+        size: 86,
+        r: 7,
+      });
+      drawMiniByPattern("m_jun", [1, 1, 1, 0, 0, 0, 0, 0, 0], {
+        size: 86,
+        r: 7,
+      });
+      drawMiniByPattern("m_jul", [2, 1, 0, 1, 1, 1, 0, 0, 0], {
+        size: 86,
+        r: 7,
+      });
+      drawMiniByPattern("m_aug", [1, 1, 1, 1, 1, 1, 1, 1, 1], {
+        size: 86,
+        r: 7,
+      });
+      drawMiniByPattern("m_sep", [1, 1, 0, 0, 0, 0, 0, 0, 0], {
+        size: 86,
+        r: 7,
+      });
+      drawMiniByPattern("m_oct", [1, 1, 0, 0, 0, 0, 0, 0, 0], {
+        size: 86,
+        r: 7,
+      });
+      drawMiniByPattern("m_nov", [1, 1, 1, 1, 2, 1, 0, 0, 0], {
+        size: 86,
+        r: 7,
+      });
+      drawMiniByPattern("m_dec", [1, 1, 1, 0, 0, 0, 0, 0, 0], {
+        size: 86,
+        r: 7,
+      });
+    </script>
+  </body>
+</html>
